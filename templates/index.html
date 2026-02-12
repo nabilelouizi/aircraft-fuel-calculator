@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Aircraft Fuel Calculator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>✈️ Aircraft Fuel Calculator</h2>
+
+    <form method="POST">
+        <select name="aircraft" required>
+            {% for a in aircrafts %}
+                <option value="{{ a }}">{{ a }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="number" step="any" name="distance" placeholder="Distance (km)" required>
+        <input type="number" step="any" name="fuel_price" placeholder="Fuel price per kg" required>
+
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <p><b>Aircraft:</b> {{ result.aircraft }}</p>
+        <p><b>Distance:</b> {{ result.distance }} km</p>
+        <p><b>Time:</b> {{ result.time }} h</p>
+        <p><b>Fuel used:</b> {{ result.fuel }} kg</p>
+        <p><b>Total cost:</b> {{ result.cost }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
+
